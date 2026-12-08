@@ -28,7 +28,8 @@ fi
 # digests lack xdist, which tests/run.py and session-finish probes require.
 # Resolve only this test tool (and execnet), never the project's runtime extras.
 # The SDK's private pip index lacks xdist; override it for this command only.
-python -m pip install --index-url https://mirrors.aliyun.com/pypi/simple 'pytest-xdist>=3.0.0,<4'
+python -m pip install --index-url https://mirrors.aliyun.com/pypi/simple \
+  'pytest-xdist>=3.0.0,<4' 'pytest-json-report>=1.5,<2'
 
 # The S60 image's setuptools predates PEP 639; the plugin's pyproject requires
 # setuptools>=77 for its SPDX license expression. Build the wheel with an
